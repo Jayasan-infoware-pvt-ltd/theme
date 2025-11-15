@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Jayasan Infoware Pvt. Ltd. - Portfolio</title>
+<style>
+  :root{
+    --accent1:#ffffff;
+    --accent2:#2a5298;
+    --accent3:#e74c3c;
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --muted:#6b7280;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#111;background:var(--bg);-webkit-font-smoothing:antialiased}
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:1200;
+    background:linear-gradient(90deg,var(--accent1),var(--accent2));
+    color:white;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:16px;
+    box-shadow:0 6px 20px rgba(16,24,40,0.25)
+  }
+  .brand {display:flex;align-items:center;gap:12px}
+  .brand img{height:44px;width:auto;display:block}
+  .brand h1{font-size:1.05rem;letter-spacing:1px;margin:0;font-weight:700}
+  nav.desktop{display:flex;gap:14px;align-items:center}
+  nav.desktop a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:600;padding:6px 8px;border-radius:6px}
+  nav.desktop a:hover{background:rgba(255,255,255,0.08)}
+  
+  .title-block {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:4px; /* reduced from 12px */
+}
+
+.j-title, .h-title {
+  margin:0;
+}
+
+  /* Hamburger */
+  .menu-toggle{display:flex;align-items:center;gap:12px}
+  .hambutton{background:transparent;border:0;color:white;cursor:pointer;width:44px;height:44px;padding:8px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+  .hambutton:hover{background:rgba(255,255,255,0.06)}
+  /* dropdown */
+  .mobile-menu{position:fixed;right:16px;top:64px;background:linear-gradient(180deg, #fff, #f8fafc);box-shadow:0 10px 30px rgba(2,6,23,0.15);border-radius:12px;padding:8px;min-width:200px;display:none;flex-direction:column;gap:6px;z-index:1300}
+  .mobile-menu a{color:#0f172a;text-decoration:none;padding:10px;border-radius:8px;font-weight:600}
+  .mobile-menu a:hover{background:#eef2ff}
+  /* Hero */
+  .hero{padding:72px 20px 48px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;background:linear-gradient(180deg,var(--accent1),var(--accent2));color:white}
+  .hero h2{font-size:2.6rem;margin:0;letter-spacing:0.5px}
+  .hero p{max-width:900px;color:rgba(255,255,255,0.92);line-height:1.6}
+  .cta{background:white;color:var(--accent2);padding:10px 18px;border-radius:999px;font-weight:700;border:0;cursor:pointer}
+  /* Stats */
+  .stats {display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:28px 20px;background:var(--card)}
+  .stat {min-width:180px;padding:18px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));color:white;text-align:center;box-shadow:0 8px 24px rgba(30,60,114,0.12)}
+  .stat .num{font-size:2rem;font-weight:800}
+  .stat .lbl{opacity:0.95}
+  .stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.stat-box {
+  background: linear-gradient(135deg, #3366ff, #003366);
+  color: white;
+  border-radius: 16px;
+  text-align: center;
+  padding: 25px 10px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-5px);
+}
+
+.stat-box h3 {
+  font-size: 2rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.stat-box p {
+  font-size: 1rem;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+
+  /* Services */
+  .services{padding:42px 20px;max-width:1200px;margin:0 auto}
+  .section-title{display:block;text-align:center;color:var(--accent1);font-size:1.85rem;margin-bottom:20px;font-weight:800}
+  .service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .service-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 24px rgba(10,15,40,0.06);display:flex;gap:12px;align-items:flex-start}
+  .icon-box{width:46px;height:46px;border-radius:10px;background:linear-gradient(180deg,var(--accent2),var(--accent1));display:flex;align-items:center;justify-content:center;color:white;flex-shrink:0}
+  .service-card h3{margin:0 0 6px 0;font-size:1.05rem;color:var(--accent1)}
+  .service-card p{margin:0;color:var(--muted);line-height:1.45}
+  /* Clients */
+  
+
+.clients {
+  background: var(--card, #f8fafc);
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #0f172a;
+}
+
+/* Centered container */
+.slider-center {
+  overflow: hidden;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* Track scrolls inside but center of page stays populated */
+.slide-track {
+  display: flex;
+  gap: 20px;
+  animation: scroll-center 25s linear infinite;
+  align-items: center;
+}
+
+/* Each logo card */
+.slide {
+  flex: 0 0 auto;
+  width: 180px;
+  height: 110px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.client-icon {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+/* Keeps visible center alignment while looping */
+@keyframes scroll-center {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+
+  /* Map Section (above footer) */
+  .map-section{padding:28px 12px;background:var(--card)}
+  .map-wrap{max-width:1100px;margin:0 auto;padding:18px;border-radius:14px;background:linear-gradient(180deg,#ffffff,#fbfdff);box-shadow:0 12px 40px rgba(2,6,23,0.06)}
+  .map-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .map-title h3{margin:0;color:var(--accent1)}
+  /* SVG map styling */
+  svg.india-map{width:100%;height:auto;display:block}
+  .india-outline{fill:#f1f5f9;stroke:#cbd5e1;stroke-width:1}
+  .marker { cursor:pointer; }
+  .pulse { transform-origin:center; animation:pulse 1.8s infinite; }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.6); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .dot { transition: r 0.18s; stroke:#fff; stroke-width:1.2 }
+  .marker:hover .dot { r:6.8px; }
+  .label { font-size:12px; font-weight:700; fill:#0f172a; pointer-events:none; opacity:0 }
+  .marker:hover ~ .label, .marker:hover .label { opacity:1; transform:translateY(-8px); transition:opacity .18s }
+  .connecting { stroke:var(--accent2); stroke-width:1.4; stroke-dasharray:6 4; opacity:0.8 }
+  /* Tooltip card */
+  .tt {position: absolute;background: #0b1220;color:white;padding:8px 10px;border-radius:8px;font-size:13px;box-shadow:0 10px 30px rgba(2,6,23,0.35);display:none;z-index:2000}
+  /* footer */
+  footer{background:linear-gradient(90deg,#0b1220,#0b1530);color:#dbeafe;padding:28px 20px;text-align:center;margin-top:20px}
+  footer p{margin:6px 0}
+  /* responsive */
+  @media (max-width:900px){
+    .hero h2{font-size:1.6rem}
+    .hero p{font-size:0.95rem}
+    .brand h1{display:none}
+    nav.desktop{display:none}
+    .mobile-menu{right:10px;left:10px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="brand" aria-label="Jayasan brand">
+    <img src="/mnt/data/jayasanlogo2021-removebg-preview.png" alt="Jayasan logo" />
+    <h1>JAYASAN INFOWARE</h1>
+  </div>
+
+  <!-- Desktop nav -->
+  <nav class="desktop" aria-label="Main navigation">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#clients">Clients</a>
+    <a href="#map">Presence</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- menu toggles -->
+  <div class="menu-toggle">
+    <!-- simple search svg icon -->
+    <button class="hambutton" id="hambtn" aria-label="Open menu" title="Menu">
+      <!-- hamburger SVG -->
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- mobile dropdown -->
+  <div class="mobile-menu" id="mobileMenu" role="menu" aria-hidden="true">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#clients">Clients</a>
+    <a href="#map">Presence</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="title-block">
+  <h3 class="j-title">JAYASAN INFOWARE PVT. LTD.</h3>
+</div>
+<div class="title-block">
+  <h3 class="h-title">जयसन इन्फोवेयर प्राइवेट लिमिटेड</h3>
+</div>
+  <p>Jayasan Infoware Pvt. Ltd. -- Trusted IT solutions since 2011. Hardware, networking, server maintenance, software and AMC services across 13+ states in India.</p>
+  <button class="cta" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">View Services</button>
+</section>
+
+<!-- STATS -->
+<section class="stats" aria-label="Key stats">
+  <div class="stat"><div class="num" data-val="100">100+</div><div class="lbl">Active Employees</div></div>
+  <div class="stat"><div class="num" data-val="13">13+</div><div class="lbl">States Covered</div></div>
+  <div class="stat"><div class="num" data-val="13">13+</div><div class="lbl">Years Experience</div></div>
+  <div class="stat"><div class="num" data-val="500">500+</div><div class="lbl">Projects Completed</div></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <span class="section-title">Our Services</span>
+  <div class="service-grid">
+    <div class="service-card">
+      <div class="icon-box" aria-hidden>
+        <!-- hardware svg -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="12" rx="2" stroke="white" stroke-width="1.6"/><path d="M8 20h8" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h3>Computer Hardware & Networking</h3>
+        <p>Enterprise-grade network setups, cabling, switches, routers and full infrastructure deployments.</p>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="icon-box" aria-hidden>
+        <!-- server svg -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="4" rx="1.5" stroke="white" stroke-width="1.6"/><rect x="3" y="10" width="18" height="4" rx="1.5" stroke="white" stroke-width="1.6"/><rect x="3" y="16" width="18" height="4" rx="1.5" stroke="white" stroke-width="1.6"/></svg>
+      </div>
+      <div>
+        <h3>Server Maintenance</h3>
+        <p>Scheduled & emergency maintenance with monitoring and high uptime SLAs for critical servers.</p>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="icon-box" aria-hidden>
+        <!-- software svg -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="white" stroke-width="1.6"/><path d="M8 10h8" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h3>Software Development</h3>
+        <p>Custom banking & management systems, desktop and web applications tailored to your operations.</p>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="icon-box" aria-hidden>
+        <!-- shield -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 5-4.5 9.5-7 11-2.5-1.5-7-6-7-11V6z" stroke="white" stroke-width="1.6"/></svg>
+      </div>
+      <div>
+        <h3>AMC / Support</h3>
+        <p>Annual maintenance contracts and field-support teams for guaranteed reliability and quick turnarounds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR ESTEEMED CLIENTS -->
+<section class="clients">
+  <h2 class="section-title">Our Esteemed Clients</h2>
+
+  <div class="slider">
+    <div class="slide-track">
+      <div class="slide">
+        <img src="assets/aai.png" alt="AAI" class="client-icon">
+        <span>Airports Authority of India</span>
+      </div>
+
+      <div class="slide">
+        <img src="https://upload.wikimedia.org/wikipedia/en/0/0a/Defence_Research_and_Development_Organisation_Logo.svg" alt="DRDO" class="client-icon">
+        <span>DRDO</span>
+      </div>
+
+      <div class="slide">
+        <img src="assets/nhpc.png" alt="NHPC" class="client-icon">
+        <span>NHPC Ltd.</span>
+      </div>
+
+      <div class="slide">
+        <img src="https://upload.wikimedia.org/wikipedia/en/9/9f/Indian_Army_Emblem.svg" alt="Defence Labs" class="client-icon">
+        <span>Defence Labs</span>
+      </div>
+
+      <!-- duplicate for infinite scroll -->
+      <div class="slide">
+        <img src="assets/aai.png" alt="AAI" class="client-icon">
+        <span>Airports Authority of India</span>
+      </div>
+      <div class="slide">
+        <img src="https://upload.wikimedia.org/wikipedia/en/0/0a/Defence_Research_and_Development_Organisation_Logo.svg" alt="DRDO" class="client-icon">
+        <span>DRDO</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MAP SECTION - ABOVE FOOTER -->
+<section id="map" class="map-section" aria-label="Map of presence">
+  <div class="map-wrap" id="mapWrap">
+    <div class="map-title">
+      <h3>Our Presence Across India</h3>
+      <div style="font-size:13px;color:var(--muted)">Hover markers to see location -- Uttarakhand is HQ</div>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="tt" id="tooltip" role="tooltip" aria-hidden="true"></div>
+
+    <!-- Stylized India SVG (simplified silhouette + markers) -->
+    <svg class="india-map" viewBox="0 0 900 1000" xmlns="http://www.w3.org/2000/svg" aria-hidden="false" role="img">
+      <!-- Simplified stylized India shape (not perfect geography but suitable for marker plotting) -->
+      <g transform="translate(30,20)">
+        <path class="india-outline" d="M120 120 C80 80 60 40 80 20 C120 -10 200 -20 260 20 C320 60 380 60 420 90 C460 120 500 130 560 120 C620 110 680 130 700 170 C720 210 760 250 740 300 C720 360 700 390 670 420 C640 450 610 490 590 540 C570 600 540 630 480 670 C420 710 370 740 330 800 C300 850 260 880 200 900 C150 920 110 900 100 860 C90 820 80 760 90 720 C100 680 120 640 120 600 C120 560 110 520 120 480 C130 440 150 400 140 360 C130 320 130 260 120 220 Z"/>
+      </g>
+
+      <!-- connecting lines from HQ -->
+      <g id="connectors" fill="none" stroke-linecap="round"></g>
+
+      <!-- MARKERS (positions are in the svg coordinate system; tuned visually) -->
+      <!-- Uttarakhand (HQ) -->
+      <g class="marker" id="m-uttarakhand" data-name="Uttarakhand (HQ)" transform="translate(300,180)" role="button" tabindex="0" aria-label="Uttarakhand HQ">
+        <circle class="pulse" r="18" fill="rgba(231,76,60,0.12)"></circle>
+        <circle class="dot" r="5.2" fill="#e74c3c"></circle>
+      </g>
+      <text x="300" y="155" class="label" text-anchor="middle">Uttarakhand (HQ)</text>
+
+      <!-- Jammu & Kashmir -->
+      <g class="marker" id="m-jk" data-name="Jammu & Kashmir" transform="translate(220,100)">
+        <circle class="pulse" r="16" fill="rgba(42,82,152,0.10)"></circle>
+        <circle class="dot" r="5" fill="#2a5298"></circle>
+      </g>
+      <text x="220" y="80" class="label" text-anchor="middle">Jammu & Kashmir</text>
+
+      <!-- Himachal Pradesh -->
+      <g class="marker" id="m-hp" data-name="Himachal Pradesh" transform="translate(270,140)">
+        <circle class="pulse" r="16" fill="rgba(42,82,152,0.10)"></circle>
+        <circle class="dot" r="5" fill="#2a5298"></circle>
+      </g>
+      <text x="270" y="118" class="label" text-anchor="middle">Himachal Pradesh</text>
+
+      <!-- Delhi -->
+      <g class="marker" id="m-delhi" data-name="Delhi" transform="translate(345,220)">
+        <circle class="pulse" r="16" fill="rgba(42,82,152,0.10)"></circle>
+        <circle class="dot" r="5" fill="#2a5298"></circle>
+      </g>
+      <text x="345" y="200" class="label" text-anchor="middle">Delhi</text>
+
+      <!-- Uttar Pradesh -->
+      <g class="marker" id="m-up" data-name="Uttar Pradesh" transform="translate(420,265)">
+        <circle class="pulse" r="16" fill="rgba(42,82,152,0.10)"></circle>
+        <circle class="dot" r="5" fill="#2a5298"></circle>
+      </g>
+      <text x="420" y="245" class="label" text-anchor="middle">Uttar Pradesh</text>
+
+      <!-- Rajasthan -->
+      <g class="marker" id="m-rajasthan" data-name="Rajasthan" transform="translate(250,260)">
+        <circle class="pulse" r="16" fill="rgba(42,82,152,0.10)"></circle>
+        <circle class="dot" r="5" fill="#2a5298"></circle>
+      </g>
+      <text x="250" y="240" class="label" text-anchor="middle">Rajasthan</text>
+
+      <!-- Gujarat -->
+      <g class="marker" id="m-gujarat" data-name="Gujarat" transform="translate(200,350)">
+        <circle class="pulse" r="16" fill="rgba(42,82,152,0.10)"></circle>
+        <circle class="dot" r="5" fill="#2a5298"></circle>
+      </g>
+      <text x="200" y="330" class="label" text-anchor="middle">Gujarat</text>
+
+      <!-- Madhya Pradesh -->
+      <g class="marker" id="m-mp" data-name="Madhya Pradesh" transform="translate(360,330)">
+        <circle class="pulse" r="16" fill="rgba(42,82,152,0.10)"></circle>
+        <circle class="dot" r="5" fill="#2a5298"></circle>
+      </g>
+      <text x="360" y="310" class="label" text-anchor="middle">Madhya Pradesh</text>
+
+      <!-- Chhattisgarh -->
+      <g class="marker" id="m-chh" data-name="Chhattisgarh" transform="translate(460,375)">
+        <circle class="pulse" r="16" fill="rgba(42,82,152,0.10)"></circle>
+        <circle class="dot" r="5" fill="#2a5298"></circle>
+      </g>
+      <text x="460" y="355" class="label" text-anchor="middle">Chhattisgarh</text>
+
+      <!-- Jharkhand -->
+      <g class="marker" id="m-jhr" data-name="Jharkhand" transform="translate(520,320)">
+        <circle class="pulse" r="16" fill="rgba(42,82,152,0.10)"></circle>
+        <circle class="dot" r="5" fill="#2a5298"></circle>
+      </g>
+      <text x="520" y="300" class="label" text-anchor="middle">Jharkhand</text>
+
+      <!-- West Bengal (Kolkata) -->
+      <g class="marker" id="m-kolkata" data-name="Kolkata (West Bengal)" transform="translate(560,355)">
+        <circle class="pulse" r="16" fill="rgba(42,82,152,0.10)"></circle>
+        <circle class="dot" r="5" fill="#2a5298"></circle>
+      </g>
+      <text x="560" y="335" class="label" text-anchor="middle">Kolkata</text>
+
+      <!-- Sikkim -->
+      <g class="marker" id="m-sikkim" data-name="Sikkim" transform="translate(548,235)">
+        <circle class="pulse" r="14" fill="rgba(42,82,152,0.10)"></circle>
+        <circle class="dot" r="4.6" fill="#2a5298"></circle>
+      </g>
+      <text x="548" y="215" class="label" text-anchor="middle">Sikkim</text>
+
+      <!-- Goa -->
+      <g class="marker" id="m-goa" data-name="Goa" transform="translate(250,480)">
+        <circle class="pulse" r="14" fill="rgba(42,82,152,0.10)"></circle>
+        <circle class="dot" r="4.6" fill="#2a5298"></circle>
+      </g>
+      <text x="250" y="460" class="label" text-anchor="middle">Goa</text>
+    </svg>
+  </div>
+</section>
+  
+  <!-- OFFICE LOCATIONS SECTION -->
+<section id="offices" style="background:var(--card);padding:40px 20px;text-align:center">
+  <h3 style="color:var(--accent1);font-size:1.8rem;margin-bottom:20px">Our Offices</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1000px;margin:0 auto">
+
+    <div style="background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.06);padding:20px">
+      <h4 style="margin:0 0 10px 0;color:var(--accent2)">Head Office - Dehradun</h4>
+      <p style="margin:0 0 12px 0;color:var(--muted)">Jayasan Infoware Pvt. Ltd., Near IT Park, Dehradun, Uttarakhand, India</p>
+      <a href="https://www.google.com/maps?q=Jayasan+Infoware+Pvt+Ltd,+Dehradun,+Uttarakhand" 
+         target="_blank" 
+         style="display:inline-block;background:var(--accent2);color:white;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600">
+         View on Google Maps
+      </a>
+    </div>
+
+    <div style="background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.06);padding:20px">
+      <h4 style="margin:0 0 10px 0;color:var(--accent2)">Branch Office - Delhi</h4>
+      <p style="margin:0 0 12px 0;color:var(--muted)">Jayasan Infoware Pvt. Ltd., Connaught Place, New Delhi, India</p>
+      <a href="https://www.google.com/maps?q=Connaught+Place,+New+Delhi" 
+         target="_blank" 
+         style="display:inline-block;background:var(--accent2);color:white;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600">
+         View on Google Maps
+      </a>
+    </div>
+
+    <div style="background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.06);padding:20px">
+      <h4 style="margin:0 0 10px 0;color:var(--accent2)">Branch Office - Goa</h4>
+      <p style="margin:0 0 12px 0;color:var(--muted)">Jayasan Infoware Pvt. Ltd., Panjim, Goa, India</p>
+      <a href="https://www.google.com/maps?q=Panjim,+Goa" 
+         target="_blank" 
+         style="display:inline-block;background:var(--accent2);color:white;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600">
+         View on Google Maps
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer id="contact" aria-label="Contact and footer">
+  <p><strong>Jayasan Infoware Private Limited</strong> -- Dehradun, Uttarakhand</p>
+  <p>📧 <a href="mailto:info@jayasaninfoware.com" style="color:#a7c4ff">info@jayasaninfoware.com</a> &nbsp; | &nbsp; 📞 +91-XXXXXXXXXX</p>
+  <p>&copy; <span id="year2"></span> Jayasan Infoware Pvt. Ltd. -- All Rights Reserved</p>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const hambtn = document.getElementById('hambtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let menuOpen = false;
+  hambtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.style.display = menuOpen ? 'flex' : 'none';
+    mobileMenu.setAttribute('aria-hidden', menuOpen ? 'false' : 'true');
+  });
+  // Close menu on outside click
+  window.addEventListener('click', (e) => {
+    if (!hambtn.contains(e.target) && !mobileMenu.contains(e.target) && menuOpen && window.innerWidth < 900) {
+      menuOpen = false;
+      mobileMenu.style.display = 'none';
+      mobileMenu.setAttribute('aria-hidden','true');
+    }
+  });
+
+  // Tooltip for map markers
+  const tooltip = document.getElementById('tooltip');
+  const mapWrap = document.getElementById('mapWrap');
+  const svg = document.querySelector('svg.india-map');
+
+  function showTooltip(evt, content) {
+    tooltip.style.display = 'block';
+    tooltip.innerHTML = content;
+    const rect = mapWrap.getBoundingClientRect();
+    const left = Math.min(window.innerWidth - 160, Math.max(12, evt.clientX - rect.left + 12));
+    const top = Math.max(12, evt.clientY - rect.top - 36);
+    tooltip.style.left = (left + rect.left) + 'px';
+    tooltip.style.top = (top + rect.top) + 'px';
+    tooltip.setAttribute('aria-hidden','false');
+  }
+  function hideTooltip(){
+    tooltip.style.display = 'none';
+    tooltip.setAttribute('aria-hidden','true');
+  }
+
+  // Connect lines from HQ to others
+  (function createConnectors(){
+    const HQ = document.querySelector('#m-uttarakhand');
+    const connectors = document.getElementById('connectors');
+    const others = [...document.querySelectorAll('.marker')].filter(m=>m.id !== 'm-uttarakhand');
+    const svgRect = svg.getBoundingClientRect();
+    // create lines with coordinates taken from transform translate values
+    others.forEach(o=>{
+      const oTrans = o.getAttribute('transform'); // translate(x,y)
+      const hTrans = HQ.getAttribute('transform');
+      const ox = +oTrans.match(/translate\(([^,]+),([^)]+)\)/)[1];
+      const oy = +oTrans.match(/translate\(([^,]+),([^)]+)\)/)[2];
+      const hx = +hTrans.match(/translate\(([^,]+),([^)]+)\)/)[1];
+      const hy = +hTrans.match(/translate\(([^,]+),([^)]+)\)/)[2];
+      const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1',hx);
+      line.setAttribute('y1',hy);
+      line.setAttribute('x2',ox);
+      line.setAttribute('y2',oy);
+      line.setAttribute('class','connecting');
+      line.setAttribute('stroke','var(--accent2)');
+      line.setAttribute('stroke-width','1.4');
+      connectors.appendChild(line);
+    });
+  })();
+
+  // Add event handlers to markers for tooltip & accessible focus
+  const markers = document.querySelectorAll('.marker');
+  markers.forEach(m=>{
+    const name = m.getAttribute('data-name') || 'Location';
+    const dot = m.querySelector('.dot');
+    // pointer events
+    m.addEventListener('mouseenter', (e)=> {
+      dot.setAttribute('r', '6.8');
+      showTooltip(e, '<strong>'+name+'</strong>');
+    });
+    m.addEventListener('mouseleave', (e)=>{
+      dot.setAttribute('r', dot.classList.contains('dot') ? '5.2' : '5');
+      hideTooltip();
+    });
+    // keyboard focus for accessibility
+    m.addEventListener('focus', (e)=> {
+      showTooltip(e, '<strong>'+name+'</strong>');
+    });
+    m.addEventListener('blur', (e)=> hideTooltip());
+    // click to center (nice UX on narrow screens)
+    m.addEventListener('click', (evt)=> {
+      // small visual feedback
+      m.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:300});
+    });
+  });
+
+  // simple continuous scroll for client slider (css alternative could be used)
+  (function animateClients(){
+    const sliders = document.querySelectorAll('.clients .slider');
+    sliders.forEach(sl=>{
+      // duplicate children to create loop illusion (already duplicated in markup)
+      let pos = 0;
+      let speed = 0.3;
+      function step(){
+        pos -= speed;
+        if (Math.abs(pos) >= sl.scrollWidth / 2) pos = 0;
+        sl.style.transform = `translateX(${pos}px)`;
+        requestAnimationFrame(step);
+      }
+      step();
+    });
+  })();
+
+  // auto year
+  document.getElementById('year2').textContent = new Date().getFullYear();
+
+  // Simple counter animation when visible
+  (function counters() {
+    const counters = document.querySelectorAll('.stat .num');
+    let started = false;
+    function inView(el) {
+      const r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0;
+    }
+    function start() {
+      if (started) return;
+      if (Array.from(counters).some(c=>inView(c))) {
+        started = true;
+        counters.forEach(c=>{
+          const target = c.getAttribute('data-val');
+          let cur = 0;
+          const total = isNaN(target) ? Number(target.replace(/\D/g,'')) : +target;
+          const step = Math.max(1, Math.round(total/60));
+          const tick = setInterval(()=>{
+            cur += step;
+            if (cur >= total) { c.textContent = target; clearInterval(tick); }
+            else c.textContent = cur + (isNaN(target) ? '+' : '');
+          }, 18);
+        });
+      }
+    }
+    window.addEventListener('scroll', start);
+    window.addEventListener('load', start);
+  })();
+
+  // close tooltip on window scroll to avoid mismatch
+  window.addEventListener('scroll', ()=> hideTooltip());
+
+  // make map keyboard navigable: add tabindex to marker groups
+  document.querySelectorAll('.marker').forEach(g=>{
+    g.setAttribute('tabindex','0');
+  });
+
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Page title</title>
+</head>
+<body>
+    
+</body>
+</html>

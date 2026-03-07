@@ -49,28 +49,27 @@
       <h2 class="section-title">HOT <span>RELEASES</span></h2>
     </div>
 
-    <div class="posts-grid three-by-three">
+    <div class="posts-grid">
       <?php
-      $latest_query = new WP_Query(['posts_per_page' => 9]);
+      $latest_query = new WP_Query(['posts_per_page' => 6]);
+      $count = 0;
       if ($latest_query->have_posts()) :
           while ($latest_query->have_posts()) :
               $latest_query->the_post();
+              $count++;
               ?>
-              <article <?php post_class('post-card'); ?>>
+              <article <?php post_class('post-card ' . ($count === 1 ? 'featured' : '')); ?>>
                 <div class="post-img-wrap">
                   <?php if (has_post_thumbnail()) { the_post_thumbnail('large', ['class' => 'post-img']); } ?>
                 </div>
                 <div class="post-body">
-                  <?php $cats = get_the_category(); ?>
-                  <p class="post-cat"><?php echo esc_html(!empty($cats) ? $cats[0]->name : 'Anime'); ?></p>
+                  <p class="post-cat"><?php echo esc_html(get_the_category()[0]->name ?? 'Anime'); ?></p>
                   <a href="<?php the_permalink(); ?>" class="post-title"><?php the_title(); ?></a>
                 </div>
               </article>
               <?php
           endwhile;
           wp_reset_postdata();
-      else :
-          echo '<p>No posts available right now.</p>';
       endif;
       ?>
     </div>

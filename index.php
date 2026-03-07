@@ -1,21 +1,23 @@
 <?php get_header(); ?>
-<section class="section">
-  <h2>Blog Feed</h2>
-  <div class="post-grid">
-    <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
-      <article <?php post_class('post-card'); ?>>
-        <a class="thumb" href="<?php the_permalink(); ?>">
-          <?php if (has_post_thumbnail()) { the_post_thumbnail('medium_large'); } ?>
-        </a>
-        <div class="body">
-          <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-          <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 16)); ?></p>
-          <a class="view-more" href="<?php the_permalink(); ?>">View More →</a>
-        </div>
-      </article>
-    <?php endwhile; else : ?>
-      <p>No posts available right now.</p>
-    <?php endif; ?>
-  </div>
-</section>
+<main>
+  <section class="posts-section">
+    <div class="section-header">
+      <p class="section-kicker">// Blog Feed</p>
+      <h1 class="section-title">LATEST <span>ARTICLES</span></h1>
+    </div>
+    <div class="posts-grid">
+      <?php if (have_posts()) : $i = 0; while (have_posts()) : the_post(); $i++; ?>
+        <article <?php post_class('post-card ' . ($i === 1 ? 'featured' : '')); ?>>
+          <div class="post-img-wrap"><?php if (has_post_thumbnail()) { the_post_thumbnail('large', ['class' => 'post-img']); } ?></div>
+          <div class="post-body">
+            <p class="post-cat"><?php echo esc_html(get_the_category()[0]->name ?? 'Anime'); ?></p>
+            <a class="post-title" href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+          </div>
+        </article>
+      <?php endwhile; else : ?>
+        <p>No posts available right now.</p>
+      <?php endif; ?>
+    </div>
+  </section>
+</main>
 <?php get_footer(); ?>

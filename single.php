@@ -1,12 +1,14 @@
 <?php get_header(); ?>
-<section class="section">
+<main class="single-wrap">
   <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
     <article <?php post_class(); ?>>
+      <p class="section-kicker">// <?php echo esc_html(get_the_date()); ?></p>
       <h1><?php the_title(); ?></h1>
-      <p style="color:var(--muted)"><?php echo esc_html(get_the_date()); ?> · <?php the_author(); ?></p>
-      <?php if (has_post_thumbnail()) { the_post_thumbnail('large'); } ?>
+      <?php if (has_post_thumbnail()) : ?>
+        <div class="post-img-wrap" style="margin-bottom:1rem"><?php the_post_thumbnail('large', ['class' => 'post-img']); ?></div>
+      <?php endif; ?>
       <?php the_content(); ?>
     </article>
   <?php endwhile; endif; ?>
-</section>
+</main>
 <?php get_footer(); ?>

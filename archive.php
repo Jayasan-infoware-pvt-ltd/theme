@@ -6,9 +6,9 @@
       <h1 class="section-title"><?php echo wp_kses_post(get_the_archive_title()); ?></h1>
       <p><?php echo esc_html(wp_strip_all_tags(get_the_archive_description())); ?></p>
     </div>
-    <div class="posts-grid three-by-three">
-      <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
-        <article <?php post_class('post-card'); ?>>
+    <div class="posts-grid">
+      <?php if (have_posts()) : $i = 0; while (have_posts()) : the_post(); $i++; ?>
+        <article <?php post_class('post-card ' . ($i === 1 ? 'featured' : '')); ?>>
           <div class="post-img-wrap">
             <?php if (has_post_thumbnail()) : ?>
               <?php the_post_thumbnail('large', ['class' => 'post-img']); ?>

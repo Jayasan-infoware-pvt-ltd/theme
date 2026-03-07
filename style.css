@@ -1,0 +1,209 @@
+/*
+Theme Name: Neon Otaku Pulse
+Theme URI: https://example.com/neon-otaku-pulse
+Author: Codex
+Description: A modern professional anime blog WordPress theme with floating header, cyberpunk glitch effects, hero slider, post sections, and compact footer.
+Version: 1.0.0
+Text Domain: neon-otaku-pulse
+*/
+
+:root {
+  --bg: #080914;
+  --bg-soft: #0f1326;
+  --card: #121935;
+  --text: #ecf2ff;
+  --muted: #a1aecf;
+  --edge: rgba(118, 148, 255, 0.3);
+  --cyan: #2de2e6;
+  --violet: #8d6bff;
+  --rose: #ff4fa3;
+  --amber: #ffcb6b;
+  --gradient-main: linear-gradient(135deg, var(--cyan), var(--violet) 55%, var(--rose));
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 10% 10%, #172048 0%, var(--bg) 35%, #06070f 100%);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+
+.site-wrap {
+  width: min(1180px, 94%);
+  margin: 0 auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 14px;
+  z-index: 99;
+  width: min(1180px, calc(100% - 20px));
+  margin: 14px auto;
+  background: rgba(8, 11, 28, 0.78);
+  border: 1px solid var(--edge);
+  backdrop-filter: blur(12px);
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-size: .9rem;
+}
+
+.brand em { color: var(--cyan); font-style: normal; }
+
+.main-nav ul {
+  display: flex;
+  gap: .4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav a {
+  font-size: .9rem;
+  color: var(--muted);
+  padding: .45rem .85rem;
+  border-radius: 999px;
+  transition: .25s ease;
+}
+.main-nav a:hover,
+.main-nav .current-menu-item > a { color: #fff; background: rgba(141, 107, 255, 0.2); }
+
+.hero-slider {
+  margin-top: 2rem;
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.slides { position: relative; min-height: 460px; }
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity .8s ease, transform .8s ease;
+  padding: clamp(2rem, 5vw, 4rem);
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  background-size: cover;
+  background-position: center;
+}
+.slide.active { opacity: 1; transform: scale(1); }
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(8,11,28,.88), rgba(8,11,28,.65));
+}
+.slide > * { position: relative; z-index: 2; }
+
+.glitch {
+  display: inline-block;
+  font-size: clamp(2rem, 6vw, 4rem);
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+}
+.glitch::before {
+  color: var(--cyan);
+  transform: translate(-2px, -1px);
+  clip-path: polygon(0 0,100% 0,100% 44%,0 44%);
+  animation: glitchTop 2.5s infinite linear;
+}
+.glitch::after {
+  color: var(--rose);
+  transform: translate(2px, 1px);
+  clip-path: polygon(0 60%,100% 60%,100% 100%,0 100%);
+  animation: glitchBottom 1.8s infinite linear;
+}
+@keyframes glitchTop { 0%,100%{transform:translate(-2px,-1px)} 50%{transform:translate(1px,2px)} }
+@keyframes glitchBottom { 0%,100%{transform:translate(2px,1px)} 50%{transform:translate(-1px,-2px)} }
+
+.hero-meta { max-width: 680px; color: #d7e2ff; }
+.hero-cta {
+  display: inline-flex;
+  gap: .5rem;
+  width: fit-content;
+  background: var(--gradient-main);
+  color: #02050f;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: .75rem 1.2rem;
+}
+
+.section {
+  margin-top: 2rem;
+  background: rgba(12, 16, 35, .72);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  padding: clamp(1.2rem, 2vw, 2rem);
+}
+
+.section h2 {
+  margin: 0 0 .8rem;
+  font-size: clamp(1.3rem, 2vw, 1.9rem);
+}
+
+.post-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.post-card {
+  background: linear-gradient(165deg, rgba(20, 27, 58, .9), rgba(14, 19, 42, .7));
+  border: 1px solid rgba(141,107,255,.32);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.post-card .thumb { aspect-ratio: 16/10; background: #0b0f24; }
+.post-card .body { padding: 1rem; }
+.post-card h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+.post-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.site-footer {
+  margin: 1.5rem auto 2rem;
+  width: min(1180px, 94%);
+  border: 1px solid var(--edge);
+  background: rgba(8, 11, 28, .82);
+  border-radius: 14px;
+  padding: .8rem 1rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: .6rem;
+  flex-wrap: wrap;
+  font-size: .88rem;
+}
+
+@media (max-width: 760px) {
+  .site-header { border-radius: 16px; top: 8px; }
+  .main-nav ul { gap: .1rem; flex-wrap: wrap; justify-content: flex-end; }
+  .main-nav a { font-size: .8rem; padding: .35rem .65rem; }
+  .slides { min-height: 420px; }
+}

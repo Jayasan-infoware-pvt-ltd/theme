@@ -25,10 +25,7 @@ function akira_pulse_assets() {
         null
     );
 
-    $theme = wp_get_theme();
-    $version = $theme ? $theme->get('Version') : '2.0.4';
-
-    wp_enqueue_style('akira-pulse-style', get_stylesheet_uri(), ['akira-pulse-fonts'], $version);
-    wp_enqueue_script('akira-pulse-theme', get_template_directory_uri() . '/slider.js', [], $version, true);
+    wp_enqueue_style('akira-pulse-style', get_stylesheet_uri(), ['akira-pulse-fonts'], '2.0.0');
+    wp_enqueue_script('akira-pulse-theme', get_template_directory_uri() . '/slider.js', [], '2.0.0', true);
 }
 add_action('wp_enqueue_scripts', 'akira_pulse_assets');

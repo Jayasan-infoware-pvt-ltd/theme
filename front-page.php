@@ -49,41 +49,34 @@
       <h2 class="section-title">HOT <span>RELEASES</span></h2>
     </div>
 
-    <div class="posts-grid three-by-three" data-load-grid>
+    <div class="posts-grid">
       <?php
-      $initial_visible = 9;
-      $latest_query = new WP_Query(['posts_per_page' => 24]);
-      $post_index = 0;
+      $latest_query = new WP_Query(['posts_per_page' => 6]);
+      $count = 0;
       if ($latest_query->have_posts()) :
           while ($latest_query->have_posts()) :
               $latest_query->the_post();
-              $post_index++;
-              $hidden_class = $post_index > $initial_visible ? 'is-hidden-post' : '';
+              $count++;
               ?>
-              <article <?php post_class('post-card ' . $hidden_class); ?>>
+              <article <?php post_class('post-card ' . ($count === 1 ? 'featured' : '')); ?>>
                 <div class="post-img-wrap">
                   <?php if (has_post_thumbnail()) { the_post_thumbnail('large', ['class' => 'post-img']); } ?>
                 </div>
                 <div class="post-body">
-                  <?php $cats = get_the_category(); ?>
-                  <p class="post-cat"><?php echo esc_html(!empty($cats) ? $cats[0]->name : 'Anime'); ?></p>
+                  <p class="post-cat"><?php echo esc_html(get_the_category()[0]->name ?? 'Anime'); ?></p>
                   <a href="<?php the_permalink(); ?>" class="post-title"><?php the_title(); ?></a>
                 </div>
               </article>
               <?php
           endwhile;
           wp_reset_postdata();
-      else :
-          echo '<p>No posts available right now.</p>';
       endif;
       ?>
     </div>
 
-    <?php if ($post_index > $initial_visible) : ?>
-      <div class="view-more-wrap">
-        <button type="button" class="view-more-btn" data-load-more data-batch="3"><span>Load More Articles</span><span class="vmb-arrow">→</span></button>
-      </div>
-    <?php endif; ?>
+    <div class="view-more-wrap">
+      <a href="<?php echo esc_url(home_url('/blog')); ?>" class="view-more-btn"><span>Load More Articles</span><span class="vmb-arrow">→</span></a>
+    </div>
   </section>
 </main>
 

@@ -114,24 +114,6 @@
     }, { passive: true });
   }
 
-
-
-  const loadMoreBtn = document.querySelector('[data-load-more]');
-  const loadGrid = document.querySelector('[data-load-grid]');
-  if (loadMoreBtn && loadGrid) {
-    loadMoreBtn.addEventListener('click', () => {
-      const batch = Number(loadMoreBtn.getAttribute('data-batch') || 3);
-      const hiddenCards = Array.from(loadGrid.querySelectorAll('.is-hidden-post'));
-      hiddenCards.slice(0, batch).forEach((card) => card.classList.remove('is-hidden-post'));
-
-      if (loadGrid.querySelectorAll('.is-hidden-post').length === 0) {
-        loadMoreBtn.setAttribute('disabled', 'disabled');
-        const label = loadMoreBtn.querySelector('span');
-        if (label) label.textContent = 'All Articles Loaded';
-      }
-    });
-  }
-
   document.querySelectorAll('.main-nav a').forEach((link) => {
     if (!link.getAttribute('data-text')) {
       link.setAttribute('data-text', link.textContent.trim());
